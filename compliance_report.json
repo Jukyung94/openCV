@@ -1,0 +1,331 @@
+{
+  "timestamp": "2026-04-20T23:59:02.108987",
+  "total_frames": 105,
+  "frames_analyzed": 21,
+  "person_detections": [],
+  "compliance_by_frame": [
+    {
+      "frame_number": 0,
+      "timestamp_sec": 0.0,
+      "total_people": 1,
+      "protected_people": 1,
+      "compliance_rate": 1.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": true,
+          "confidence": 0.664914071559906,
+          "helmet_confidence": 0.41956326365470886
+        }
+      ]
+    },
+    {
+      "frame_number": 5,
+      "timestamp_sec": 0.16666666666666666,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.6735904812812805,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 10,
+      "timestamp_sec": 0.3333333333333333,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.7475590109825134,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 15,
+      "timestamp_sec": 0.5,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.70576012134552,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 20,
+      "timestamp_sec": 0.6666666666666666,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.733964741230011,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 25,
+      "timestamp_sec": 0.8333333333333334,
+      "total_people": 1,
+      "protected_people": 1,
+      "compliance_rate": 1.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": true,
+          "confidence": 0.7326194643974304,
+          "helmet_confidence": 0.6507484316825867
+        }
+      ]
+    },
+    {
+      "frame_number": 30,
+      "timestamp_sec": 1.0,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.7005085349082947,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 35,
+      "timestamp_sec": 1.1666666666666667,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.704268753528595,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 40,
+      "timestamp_sec": 1.3333333333333333,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.7285937070846558,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 45,
+      "timestamp_sec": 1.5,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.7137342691421509,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 50,
+      "timestamp_sec": 1.6666666666666667,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.5409479737281799,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 55,
+      "timestamp_sec": 1.8333333333333333,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.5272945761680603,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 60,
+      "timestamp_sec": 2.0,
+      "total_people": 0,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": []
+    },
+    {
+      "frame_number": 65,
+      "timestamp_sec": 2.1666666666666665,
+      "total_people": 0,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": []
+    },
+    {
+      "frame_number": 70,
+      "timestamp_sec": 2.3333333333333335,
+      "total_people": 0,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": []
+    },
+    {
+      "frame_number": 75,
+      "timestamp_sec": 2.5,
+      "total_people": 1,
+      "protected_people": 1,
+      "compliance_rate": 1.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": true,
+          "confidence": 0.6585169434547424,
+          "helmet_confidence": 0.9771665930747986
+        }
+      ]
+    },
+    {
+      "frame_number": 80,
+      "timestamp_sec": 2.6666666666666665,
+      "total_people": 1,
+      "protected_people": 1,
+      "compliance_rate": 1.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": true,
+          "confidence": 0.7140144109725952,
+          "helmet_confidence": 0.9931673407554626
+        }
+      ]
+    },
+    {
+      "frame_number": 85,
+      "timestamp_sec": 2.8333333333333335,
+      "total_people": 2,
+      "protected_people": 1,
+      "compliance_rate": 0.5,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.7477578520774841,
+          "helmet_confidence": null
+        },
+        {
+          "person_id": 1,
+          "wearing_helmet": true,
+          "confidence": 0.724078893661499,
+          "helmet_confidence": 0.9377232789993286
+        }
+      ]
+    },
+    {
+      "frame_number": 90,
+      "timestamp_sec": 3.0,
+      "total_people": 2,
+      "protected_people": 1,
+      "compliance_rate": 0.5,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.7712936401367188,
+          "helmet_confidence": null
+        },
+        {
+          "person_id": 1,
+          "wearing_helmet": true,
+          "confidence": 0.6891649961471558,
+          "helmet_confidence": 0.35218125581741333
+        }
+      ]
+    },
+    {
+      "frame_number": 95,
+      "timestamp_sec": 3.1666666666666665,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.5522754788398743,
+          "helmet_confidence": null
+        }
+      ]
+    },
+    {
+      "frame_number": 100,
+      "timestamp_sec": 3.3333333333333335,
+      "total_people": 1,
+      "protected_people": 0,
+      "compliance_rate": 0.0,
+      "people_details": [
+        {
+          "person_id": 0,
+          "wearing_helmet": false,
+          "confidence": 0.6857314705848694,
+          "helmet_confidence": null
+        }
+      ]
+    }
+  ],
+  "aggregate_stats": {
+    "average_compliance_rate": 0.23809523809523808,
+    "min_compliance_rate": 0.0,
+    "max_compliance_rate": 1.0,
+    "std_compliance_rate": 0.39698409525078726,
+    "average_people_per_frame": 0.9523809523809523,
+    "total_person_detections": 20,
+    "frames_with_people": 18,
+    "total_protected_detections": 6,
+    "overall_protection_rate": 0.3
+  },
+  "video_file": "assets/video1.mp4",
+  "fps": 30.0,
+  "resolution": [
+    854,
+    446
+  ]
+}

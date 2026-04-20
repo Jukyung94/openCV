@@ -1,0 +1,14 @@
+# Dataset configuration for YOLOv8 training
+# Path is relative to where train_model.py is run from
+path: ../dataset
+train: images/train
+val: images/val
+test: images/test
+
+# Number of classes
+nc: 2
+
+# Class names
+names:
+  0: '0'
+  1: helmetsd

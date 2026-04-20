@@ -230,6 +230,45 @@ def detect_persons_yolov8(frame, model):
         print(f"YOLOv8 error: {e}")
         return []
 
+def detect_caps_trained_model(frame, trained_model):
+    """
+    Method 2: Trained YOLOv8n Model
+    Deep learning model trained on your custom dataset (14 images)
+    Best for: High accuracy helmet/cap detection
+    Model trained to detect: helmets/caps class
+    """
+    try:
+        results = trained_model(frame, conf=0.25, verbose=False)
+        
+        detected_caps = []
+        for r in results:
+            boxes = r.boxes
+            for box in boxes:
+                x1, y1, x2, y2 = box.xyxy[0]
+                x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)
+                w, h = x2 - x1, y2 - y1
+                conf = float(box.conf[0])
+                cls = int(box.cls[0])
+                
+                # Convert to cap format consistent with color-based detection
+                cx = x1 + w // 2
+                cy = y1 + h // 2
+                radius = max(w, h) // 2
+                
+                detected_caps.append({
+                    'center': (cx, cy),
+                    'radius': radius,
+                    'bbox': (x1, y1, w, h),
+                    'confidence': conf,
+                    'class_id': cls,
+                    'area': w * h
+                })
+        
+        return detected_caps
+    except Exception as e:
+        print(f"Trained model error: {e}")
+        return []
+
 def draw_person_detections(frame, detected_persons, method_name="Detection"):
     """Draw detected persons on the frame with bounding boxes and tracking"""
     frame_copy = frame.copy()
@@ -300,16 +339,17 @@ def main(video_source=None):
 
     # Detection configuration
     cap_detection_enabled = True
+    cap_detection_method = "color"  # "color" or "trained"
     frame_num = 0
     paused = False
     display_frame = None
     
-    # Load YOLOv8 model
+    # Load YOLOv8 model (person detection)
     try:
         from ultralytics import YOLO
-        print("\nLoading YOLOv8n model...")
+        print("\nLoading YOLOv8n model (person detection)...")
         yolo_model = YOLO('yolov8n.pt')
-        print("YOLOv8n loaded successfully!")
+        print("✓ YOLOv8n loaded successfully!")
     except ImportError:
         print("\nError: YOLOv8 not installed. Install with: pip install ultralytics")
         return
@@ -317,13 +357,32 @@ def main(video_source=None):
         print(f"\nError loading YOLOv8 model: {e}")
         return
     
-    print("\n" + "="*50)
+    # Load trained model (cap detection)
+    trained_model = None
+    try:
+        from ultralytics import YOLO
+        trained_model_path = Path("runs/cap_detection/weights/best.pt")
+        if trained_model_path.exists():
+            print("Loading trained model (cap detection)...")
+            trained_model = YOLO(str(trained_model_path))
+            print("✓ Trained model loaded successfully!")
+        else:
+            print(f"⚠ Warning: Trained model not found at {trained_model_path}")
+            print("  Will use color-based detection only")
+    except Exception as e:
+        print(f"⚠ Warning: Could not load trained model: {e}")
+        print("  Will use color-based detection only")
+    
+    print("\n" + "="*60)
     print("CONTROLS:")
-    print("  Press 'c' - Toggle cap detection on/off")
+    print("  Press 'c' - Toggle cap detection: OFF/ON")
+    print("  Press 'm' - Toggle detection method: color / trained model")
     print("  Press 'SPACE' - Pause/Resume")
     print("  Press 'q' - Quit")
-    print(f"  Using: YOLOv8n for person detection")
-    print("="*50 + "\n")
+    print(f"\n  Person Detection: YOLOv8n")
+    print(f"  Cap Detection Method: {cap_detection_method.upper()}")
+    print(f"  Trained Model Available: {'YES' if trained_model else 'NO'}")
+    print("="*60 + "\n")
     
     while True:
         if not paused:
@@ -340,9 +399,14 @@ def main(video_source=None):
             detected_persons = detect_persons_yolov8(frame, yolo_model)
             method_name = "YOLOv8n Person Detection"
 
-            # Detect caps only within person areas (improves accuracy)
+            # Detect caps based on selected method
             if cap_detection_enabled:
-                detected_caps = detect_yellow_cap_in_person_area(frame, detected_persons)
+                if cap_detection_method == "trained" and trained_model:
+                    # Use trained model detection
+                    detected_caps = detect_caps_trained_model(frame, trained_model)
+                else:
+                    # Use color-based detection (original method)
+                    detected_caps = detect_yellow_cap_in_person_area(frame, detected_persons)
             else:
                 detected_caps = []
 
@@ -362,8 +426,13 @@ def main(video_source=None):
 
             # Add status line showing current detection settings
             cap_status = "ON" if cap_detection_enabled else "OFF"
-            method_short = method_name.replace(" Detection", "").replace(" Person", "")
-            status_text = f"Person: {method_short} | Caps: {cap_status} | Persons: {len(detected_persons)}"
+            method_short = "YOLOv8n"
+            cap_method_name = cap_detection_method.upper()
+            if cap_detection_method == "trained":
+                cap_method_name = "TRAINED"
+            elif cap_detection_method == "color":
+                cap_method_name = "COLOR"
+            status_text = f"Person: {method_short} | Caps: {cap_status} | Method: {cap_method_name} | Persons: {len(detected_persons)}"
             cv2.putText(display_frame, status_text, (10, height - 30), 
                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
             cv2.putText(display_frame, status_text, (10, height - 30), 
@@ -387,18 +456,23 @@ def main(video_source=None):
                 radius = cap_obj['radius']
                 cv2.circle(display_frame, (cx, cy), radius, color, 2)
                 cv2.circle(display_frame, (cx, cy), 3, color, -1)
-                cv2.putText(display_frame, f"Cap {status}", (cx - radius, cy - radius - 5),
+                
+                # Get confidence if available (from trained model)
+                conf_text = ""
+                if 'confidence' in cap_obj and cap_obj['confidence'] > 0:
+                    conf_text = f" ({cap_obj['confidence']:.0%})"
+                cv2.putText(display_frame, f"Cap {status}{conf_text}", (cx - radius, cy - radius - 5),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
 
             # Update status line with cap counts if enabled
             if cap_detection_enabled:
-                status_text = f"YOLOv8n | Caps: {cap_status} | Persons: {len(detected_persons)} | Caps: {caps_on}"
+                status_text = f"YOLOv8n | Caps: {cap_status} | Method: {cap_method_name} | Persons: {len(detected_persons)} | Caps: {caps_on}"
                 cv2.putText(display_frame, status_text, (10, height - 30), 
                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 1)  # Black outline
 
             if cap_detection_enabled:
-                cv2.putText(display_frame, f"Caps on person: {caps_on}", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
-                cv2.putText(display_frame, f"Caps off person: {caps_off}", (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+                cap_method_display = "TRAINED" if cap_detection_method == "trained" else "COLOR"
+                cv2.putText(display_frame, f"Detection: {cap_method_display} | Total caps: {len(caps_with_status)}", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
             else:
                 cv2.putText(display_frame, "Cap detection: OFF", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
 
@@ -422,6 +496,13 @@ def main(video_source=None):
             cap_detection_enabled = not cap_detection_enabled
             status = "ENABLED" if cap_detection_enabled else "DISABLED"
             print(f"\n→ Cap detection {status}")
+        elif key == ord('m'):
+            if trained_model:
+                cap_detection_method = "trained" if cap_detection_method == "color" else "color"
+                method_name = "TRAINED MODEL" if cap_detection_method == "trained" else "COLOR-BASED"
+                print(f"\n→ Switched to: {method_name} detection")
+            else:
+                print("\n⚠ Trained model not available. Using color-based detection only.")
         elif key == ord(' '):
             paused = not paused
             status = "PAUSED" if paused else "PLAYING"
